@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="fr" style="height: auto; min-height: 100%;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GazDirect - Livraison de Gaz au Cameroun</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E88E5',
+                        secondary: '#FF6F00',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .slide-enter { animation: slideIn 0.3s ease-out; }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .fade-in { animation: fadeIn 0.3s ease-in; }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50" style="height: auto; min-height: 100%;">
+    <div x-data="gazDirectApp()" class="max-w-md mx-auto bg-white shadow-xl" style="height: auto; min-height: 100%;">
+        
+        <!-- Sélecteur de type d'utilisateur -->
+        <div x-show="screen === 'userType'" class="fade-in" style="height: auto; min-height: 100%;">
+            <div class="flex flex-col items-center justify-center px-6 py-12" style="min-height: 100vh;">
+                <div class="w-24 h-24 bg-primary rounded-full flex items-center justify-center mb-8">
+                    <i class="fas fa-fire text-white text-4xl"></i>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">GazDirect</h1>
+                <p class="text-gray-600 text-center mb-12">Choisissez votre profil</p>
+                
+                <div class="w-full space-y-4">
+                    <button @click="userType = 'client'; screen = 'onboarding'" class="w-full bg-primary text-white py-4 rounded-xl font-semibold flex items-center justify-between px-6 hover:bg-blue-600 transition">
+                        <span class="flex items-center">
+                            <i class="fas fa-user mr-3"></i>
+                            Client
+                        </span>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    
+                    <button @click="userType = 'station'; screen = 'stationDashboard'" class="w-full bg-secondary text-white py-4 rounded-xl font-semibold flex items-center justify-between px-6 hover:bg-orange-600 transition">
+                        <span class="flex items-center">
+                            <i class="fas fa-store mr-3"></i>
+                            Station de service
+                        </span>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    
+                    <button @click="userType = 'livreur'; screen = 'livreurHome'" class="w-full bg-green-500 text-white py-4 rounded-xl font-semibold flex items-center justify-between px-6 hover:bg-green-600 transition">
+                        <span class="flex items-center">
+                            <i class="fas fa-motorcycle mr-3"></i>
+                            Livreur
+                        </span>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- INTERFACE CLIENT -->
+        
+        <!-- Onboarding -->
+        <div x-show="screen === 'onboarding'" class="slide-enter" style="height: auto; min-height: 100%;">
+            <div class="flex flex-col" style="min-height: 100vh;">
+                <div class="flex-1 flex flex-col items-center justify-center px-6 py-12">
+                    <div class="w-full mb-8">
+                        <div x-show="onboardingSlide === 1" class="text-center">
+                            <div class="w-48 h-48 mx-auto bg-blue-100 rounded-full flex items-center justify-center mb-6">
+                                <i class="fas fa-fire text-primary text-6xl"></i>
+                            </div>
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">Commandez votre gaz en ligne</h2>
+                            <p class="text-gray-600">Trouvez les stations les plus proches et commandez votre gaz en quelques clics</p>
+                        </div>
+                        
+                        <div x-show="onboardingSlide === 2" class="text-center">
+                            <div class="w-48 h-48 mx-auto bg-orange-100 rounded-full flex items-center justify-center mb-6">
+                                <i class="fas fa-motorcycle text-secondary text-6xl"></i>
+                            </div>
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">Livraison rapide</h2>
+                            <p class="text-gray-600">Suivez votre livreur en temps réel jusqu'à votre porte</p>
+                        </div>
+                        
+                        <div x-show="onboardingSlide === 3" class="text-center">
+                            <div class="w-48 h-48 mx-auto bg-green-100 rounded-full flex items-center justify-center mb-6">
+                                <i class="fas fa-shield-alt text-green-500 text-6xl"></i>
+                            </div>
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">Paiement sécurisé</h2>
+                            <p class="text-gray-600">Payez en toute sécurité avec Mobile Money ou en espèces</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-2 mb-8">
+                        <div class="w-2 h-2 rounded-full" :class="onboardingSlide === 1 ? 'bg-primary' : 'bg-gray-300'"></div>
+                        <div class="w-2 h-2 rounded-full" :class="onboardingSlide === 2 ? 'bg-primary' : 'bg-gray-300'"></div>
+                        <div class="w-2 h-2 rounded-full" :class="onboardingSlide === 3 ? 'bg-primary' : 'bg-gray-300'"></div>
+                    </div>
+                </div>
+                
+                <div class="px-6 pb-8 space-y-3">
+                    <button x-show="onboardingSlide < 3" @click="onboardingSlide++" class="w-full bg-primary text-white py-4 rounded-xl font-semibold">
+                        Suivant
+                    </button>
+                    <button x-show="onboardingSlide === 3" @click="screen = 'clientHome'" class="w-full bg-primary text-white py-4 rounded-xl font-semibold">
+                        Commencer
+                    </button>
+                    <button @click="screen = 'clientHome'" class="w-full text-gray-600 py-3 font-medium">
+                        Passer
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Écran principal client -->
+        <div x-show="screen === 'clientHome'" class="slide-enter" style="height: auto;">
+            <!-- Header -->
+            <div class="bg-primary text-white px-6 py-4">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <p class="text-sm opacity-90">Livraison à</p>
+                        <div class="flex items-center font-semibold">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>Bastos, Yaoundé</span>
+                            <i class="fas fa-chevron-down ml-2 text-sm"></i>
+                        </div>
+                    </div>
+                    <button class="w-10 h-10 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                        <i class="fas fa-bell"></i>
+                    </button>
+                </div>
+                
+                <div class="relative">
+                    <input type="text" placeholder="Rechercher une station..." class="w-full py-3 pl-12 pr-4 rounded-xl text-gray-800">
+                    <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                </div>
+            </div>
+
+            <!-- Filtres -->
+            <div class="px-6 py-4 flex space-x-2 overflow-x-auto">
+                <button class="px-4 py-2 bg-primary text-white rounded-full text-sm font-medium whitespace-nowrap">
+                    <i class="fas fa-sliders-h mr-2"></i>Filtres
+                </button>
+                <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-sm font-medium whitespace-nowrap">
+                    Prix
+                </button>
+                <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-sm font-medium whitespace-nowrap">
+                    Distance
+                </button>
+                <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-sm font-medium whitespace-nowrap">
+                    Note
+                </button>
+            </div>
+
+            <!-- Carte -->
+            <div class="px-6 mb-4">
+                <div class="w-full h-48 bg-gray-200 rounded-xl overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&h=400&fit=crop" alt="Carte" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="bg-white px-4 py-2 rounded-lg shadow-lg flex items-center space-x-2">
+                            <i class="fas fa-map-marked-alt text-primary"></i>
+                            <span class="text-sm font-medium">12 stations à proximité</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Liste des stations -->
+            <div class="px-6 pb-24">
+                <h3 class="text-lg font-bold text-gray-800 mb-4">Stations disponibles</h3>
+                
+                <template x-for="station in stations" :key="station.id">
+                    <div @click="selectedStation = station; screen = 'stationDetail'" class="bg-white rounded-xl shadow-sm mb-4 overflow-hidden border border-gray-100">
+                        <div class="flex">
+                            <img :src="station.image" :alt="station.name" class="w-24 h-24 object-cover">
+                            <div class="flex-1 p-4">
+                                <div class="flex items-start justify-between mb-2">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800" x-text="station.name"></h4>
+                                        <div class="flex items-center text-sm text-gray-600 mt-1">
+                                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                            <span x-text="station.rating"></span>
+                                            <span class="mx-2">•</span>
+                                            <span x-text="station.distance"></span>
+                                        </div>
+                                    </div>
+                                    <span class="px-2 py-1 rounded-full text-xs font-medium" :class="station.open ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'" x-text="station.open ? 'Ouvert' : 'Fermé'"></span>
+                                </div>
+                                <div class="flex items-center text-sm text-gray-600">
+                                    <i class="fas fa-clock mr-2"></i>
+                                    <span x-text="station.deliveryTime"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 max-w-md mx-auto">
+                <div class="flex justify-around py-3">
+                    <button @click="screen = 'clientHome'" class="flex flex-col items-center text-primary">
+                        <i class="fas fa-home text-xl mb-1"></i>
+                        <span class="text-xs font-medium">Accueil</span>
+                    </button>
+                    <button @click="screen = 'orders'" class="flex flex-col items-center text-gray-400">
+                        <i class="fas fa-shopping-bag text-xl mb-1"></i>
+                        <span class="text-xs font-medium">Commandes</span>
+                    </button>
+                    <button class="flex flex-col items-center text-gray-400">
+                        <i class="fas fa-heart text-xl mb-1"></i>
+                        <span class="text-xs font-medium">Favoris</span>
+                    </button>
+                    <button @click="screen = 'clientProfile'" class="flex flex-col items-center text-gray-400">
+                        <i class="fas fa-user text-xl mb-1"></i>
+                        <span class="text-xs font-medium">Profil</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Détail station -->
+        <div x-show="screen === 'stationDetail'" class="slide-enter" style="height: auto;">
+            <div class="relative">
+                <img :src="selectedStation?.image" alt="Station" class="w-full h-64 object-cover">
+                <button @click="screen = 'clientHome'" class="absolute top-4 left-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg">
+                    <i class="fas fa-arrow-left text-gray-800"></i>
+                </button>
+                <button class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg">
+                    <i class="fas fa-heart text-gray-400"></i>
+                </button>
+            </div>
+
+            <div class="px-6 py-6">
+                <div class="flex items-start justify-between mb-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800 mb-2" x-text="selectedStation?.name"></h2>
+                        <div class="flex items-center text-gray-600 mb-2">
+                            <i class="fas fa-star text-yellow-400 mr-2"></i>
+                            <span class="font-semibold mr-1" x-text="selectedStation?.rating"></span>
+                            <span>(245 avis)</span>
+                        </div>
+                        <div class="flex items-center text-gray-600">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span class="text-sm" x-text="selectedStation?.address"></span>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">Ouvert</span>
+                </div>
+
+                <div class="bg-blue-50 rounded-xl p-4 mb-6">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <i class="fas fa-clock text-primary mr-3"></i>
+                            <div>
+                                <p class="text-sm text-gray-600">Livraison estimée</p>
+                                <p class="font-semibold text-gray-800" x-text="selectedStation?.deliveryTime"></p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-motorcycle text-primary mr-3"></i>
+                            <div>
+                                <p class="text-sm text-gray-600">Frais de livraison</p>
+                                <p class="font-semibold text-gray-800">500 FCFA</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="text-lg font-bold text-gray-800 mb-4">Produits disponibles</h3>
+
+                <div class="space-y-4 pb-24">
+                    <template x-for="product in products" :key="product.id">
+                        <div class="bg-white rounded-xl border border-gray-200 p-4">
+                            <div class="flex items-center">
+                                <img :src="product.image" :alt="product.name" class="w-20 h-20 object-cover rounded-lg">
+                                <div class="flex-1 ml-4">
+                                    <h4 class="font-semibold text-gray-800" x-text="product.name"></h4>
+                                    <p class="text-sm text-gray-600 mt-1" x-text="product.description"></p>
+                                    <div class="flex items-center justify-between mt-2">
+                                        <span class="text-lg font-bold text-primary" x-text="product.price + ' FCFA'"></span>
+                                        <button @click="addToCart(product); showToast = true; setTimeout(() => showToast = false, 2000)" class="px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium">
+                                            <i class="fas fa-plus mr-2"></i>Ajouter
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Bouton panier flottant -->
+            <div x-show="cart.length > 0" class="fixed bottom-6 left-0 right-0 px-6 max-w-md mx-auto">
+                <button @click="screen = 'cart'" class="w-full bg-secondary text-white py-4 rounded-xl font-semibold shadow-lg flex items-center justify-between px-6">
+                    <span class="flex items-center">
+                        <i class="fas fa-shopping-cart mr-3"></i>
+                        <span x-text="cart.length + ' article(s)'"></span>
+                    </span>
+                    <span x-text="cartTotal + ' FCFA'"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Panier -->
+        <div x-show="screen === 'cart'" class="slide-enter" style="height: auto;">
+            <div class="bg-primary text-white px-6 py-4 flex items-center">
+                <button @click="screen = 'stationDetail'" class="mr-4">
+                    <i class="fas fa-arrow-left text-xl"></i>
+                </button>
+                <h2 class="text-xl font-bold">Mon panier</h2>
+            </div>
+
+            <div class="px-6 py-6">
+                <div class="space-y-4 mb-6">
+                    <template x-for="(item, index) in cart" :key="index">
+                        <div class="bg-white rounded-xl border border-gray-200 p-4 flex items-center">
+                            <img :src="item.image" :alt="item.name" class="w-16 h-16 object-cover rounded-lg">
+                            <div class="flex-1 ml-4">
+                                <h4 class="font-semibold text-gray-800" x-text="item.name"></h4>
+                                <p class="text-primary font-bold mt-1" x-text="item.price + ' FCFA'"></p>
+                            </div>
+                            <button @click="cart.splice(index, 1)" class="text-red-500">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </template>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl p-4 mb-6">
+                    <h3 class="font-semibold text-gray-800 mb-4">Adresse de livraison</h3>
+                    <div class="bg-white rounded-lg p-4 border border-gray-200 mb-3">
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-primary mt-1 mr-3"></i>
+                            <div class="flex-1">
+                                <p class="font-medium text-gray-800">Domicile</p>
+                                <p class="text-sm text-gray-600">Bastos, Rue 1.234, Yaoundé</p>
+                            </div>
+                            <i class="fas fa-check-circle text-green-500"></i>
+                        </div>
+                    </div>
+                    <button class="text-primary font-medium text-sm">
+                        <i class="fas fa-plus mr-2"></i>Ajouter une adresse
+                    </button>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl p-4 mb-6">
+                    <h3 class="font-semibold text-gray-800 mb-4">Créneau de livraison</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button @click="deliveryTime = 'now'" class="py-3 rounded-lg border-2 font-medium" :class="deliveryTime === 'now' ? 'border-primary bg-blue-50 text-primary' : 'border-gray-200 text-gray-600'">
+                            <i class="fas fa-bolt mr-2"></i>Maintenant
+                        </button>
+                        <button @click="deliveryTime = 'later'" class="py-3 rounded-lg border-2 font-medium" :class="deliveryTime === 'later' ? 'border-primary bg-blue-50 text-primary' : 'border-gray-200 text-gray-600'">
+                            <i class="fas fa-clock mr-2"></i>Plus tard
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl p-4 mb-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-gray-600">Sous-total</span>
+                        <span class="font-semibold" x-text="cartTotal + ' FCFA'"></span>
+                    </div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-gray-600">Frais de livraison</span>
+                        <span class="font-semibold">500 FCFA</span>
+                    </div>
+                    <div class="border-t border-gray-200 pt-2 mt-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-gray-800">Total</span>
+                            <span class="font-bold text-primary text-xl" x-text="(cartTotal + 500) + ' FCFA'"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <button @click="screen = 'tracking'; startTracking()" class="w-full bg-secondary text-white py-4 rounded-xl font-semibold mb-24">
+                    Confirmer la commande
+                </button>
+            </div>
+        </div>
+
+        <!-- Suivi commande -->
+        <div x-show="screen === 'tracking'" class="slide-enter" style="height: auto;">
+            <div class="bg-primary text-white px-6 py-4">
+                <button @click="screen = 'orders'" class="mb-4">
+                    <i class="fas fa-arrow-left text-xl"></i>
+                </button>
+                <h2 class="text-xl font-bold mb-2">Suivi de commande</h2>
+                <p class="text-sm opacity-90">Commande #GD-2024-001</p>
+            </div>
+
+            <div class="px-6 py-6">
+                <!-- Carte avec position livreur -->
+                <div class="w-full h-64 bg-gray-200 rounded-xl overflow-hidden mb-6 relative">
+                    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&h=400&fit=crop" alt="Carte" class="w-full h-full object-cover">
+                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center shadow-lg animate-pulse">
+                            <i class="fas fa-motorcycle text-white text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Infos livreur -->
+                <div class="bg-white rounded-xl border border-gray-200 p-4 mb-6">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Livreur" class="w-14 h-14 rounded-full object-cover">
+                            <div class="ml-4">
+                                <h4 class="font-semibold text-gray-800">Jean-Paul Mbarga</h4>
+                                <div class="flex items-center text-sm text-gray-600">
+                                    <i class="fas fa-star text-yellow-400 mr-1"></i>
+                                    <span>4.8</span>
+                                    <span class="mx-2">•</span>
+                                    <span>156 livraisons</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center">
+                            <i class="fas fa-phone"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Timeline -->
+                <div class="bg-gray-50 rounded-xl p-4 mb-6">
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white mr-4 flex-shrink-0">
+                                <i class="fas fa-check text-sm"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-semibold text-gray-800">Commande confirmée</p>
+                                <p class="text-sm text-gray-600">14:23</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white mr-4 flex-shrink-0">
+                                <i class="fas fa-check text-sm"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-semibold text-gray-800">En préparation</p>
+                                <p class="text-sm text-gray-600">14:25</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white mr-4 flex-shrink-0 animate-pulse">
+                                <i class="fas fa-motorcycle text-sm"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-semibold text-gray-800">En cours de livraison</p>
+                                <p class="text-sm text-primary font-medium">Arrivée estimée: 15 min</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center text-white mr-4 flex-shrink-0">
+                                <i class="fas fa-check text-sm"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-medium text-gray-400">Livré</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="w-full bg-white border-2 border-primary text-primary py-4 rounded-xl font-semibold mb-24">
+                    <i class="fas fa-comment-alt mr-2"></i>Contacter le livreur
+                </button>
+            </div>
+        </div>
+
+        <!-- Commandes -->
+        <div x-show="screen === 'orders'" class="slide-enter" style="height: auto;">
+            <div class="bg-primary text-white px-6 py-4 flex items-center">
+                <button @click="screen = 'clientHome'" class="mr-4">
+                    <i class="fas fa-arrow-left text-xl"></i>
+                </button>
+                <h2 class="text-xl font-bold">Mes commandes</h2>
+            </div>
+
+            <div class="px-6 py-6">
+                <div class="flex space-x-2 mb-6">
+                    <button class="px-4 py-2 bg-primary text-white rounded-full text-sm font-medium">En cours</button>
+                    <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-sm font-medium">Historique</button>
+                </div>
+
+                <div class="space-y-4 pb-24">
+                    <div @click="screen = 'tracking'" class="bg-white rounded-xl border border-gray-200 p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-sm font-medium text-gray-600">#GD-2024-001</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">En livraison</span>
+                        </div>
+                        <div class="flex items-center mb-3">
+                            <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=100&h=100&fit=crop" alt="Station" class="w-12 h-12 rounded-lg object-cover">
+                            <div class="ml-3">
+                                <h4 class="font-semibold text-gray-800">Total Bastos</h4>
+                                <p class="text-sm text-gray-600">Bouteille 12kg</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">Total</span>
+                            <span class="font-bold text-primary">6 500 FCFA</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-gray-200 p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-sm font-medium text-gray-600">#GD-2024-002</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">Confirmée</span>
+                        </div>
+                        <div class="flex items-center mb-3">
+                            <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=100&h=100&fit=crop" alt="Station" class="w-12 h-12 rounded-lg object-cover">
+                            <div class="ml-3">
+                                <h4 class="font-semibold text-gray-800">Oilibya Nlongkak</h4>
+                                <p class="text-sm text-gray-600">Bouteille 6kg</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">Total</span>
+                            <span class="font-bold text-primary">3 500 FCFA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 max-w-md mx-auto">
+                <div class="flex justify-around py-3">
+                    <button @click="screen = 'clientHome'" class="flex flex-col items-center text-gray-400">
+                        <i class="fas fa-home text-xl mb-1"></i>
+                        <span class="text-xs font-medium">Accueil</span>
+                    </button>
+                    <button @click="screen = 'orders'" class="flex flex-col items-center text-primary">
+                        <i class="fas fa-shopping-bag text-xl mb-1"></i>
+                        <span class="text-xs font-medium">Commandes</span>
+                    </button>
+                    <button class="flex flex-col items-center text-gray-400">
+                        <i class="fas fa-heart text-xl mb-1"></i>
+                        <span class="text-xs font-medium">Favoris</span>
+                    </button>
+                    <button @click="screen = 'clientProfile'" class="flex flex-col items-center text-gray-400">
+                        <i class="fas fa-user text-xl mb-1"></i>
+                        <span class="text-xs font-medium">Profil</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profil client -->
+        <div x-show="screen === 'clientProfile'" class="slide-enter" style="height: auto;">
+            <div class="bg-primary text-white px-6 py-8">
+                <div class="flex items-center">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop" alt="Profil" class="w-20 h-20 rounded-full object-cover border-4 border-white">
+                    <div class="ml-4">
+                        <h2 class="text-xl font-bold">Alain Kamdem</h2>
+                        <p class="text-sm opacity-90">+237 6 XX XX XX XX</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-6 py-6 pb-24">
+                <div class="space-y-2">
+                    <button class="w-full bg-white rounded-xl border border-gray-200 p-4 flex items-center justify-between">
+                        <div class="flex items-center">
+                            <i class="fas fa-user text-primary mr-4"></i>
+                            <span class="font-medium text-gray-800">Informations personnelles</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </button>
+
+                    <button class="w-full bg-white rounded-xl border border-gray-200 p-4 flex items-center justify-between">
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-primary mr-4"></i>
+                            <span class="font-medium text-gray-800">Mes adresses</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </button>
+
+                    <button @click="screen = 'orders'" class="w-full bg-white rounded-xl border border-gray-200 p-4 flex items-center justify-between">
+                        <div class="flex items-center">
+                            <i class="fas fa-shopping-bag text-primary mr-4"></i>
+                            <span class="font-medium text-gray-800">Historique des commandes</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </button>
+
+                    <button class="w-full bg-white rounded-xl border border-gray-200 p-4 flex items-center justify-between">
+                        <div class="flex items-center">
+                            <i class="fas fa-credit-card text-primary mr-4"></i>
+                            <span class="font-medium text-gray-800">Moyens de paiement</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </button>
+
+                    <button class="w-full bg-white rounded-xl border border-gray-200 p-4 flex items-center justify-between">
+                        <div class="flex items-center">
+                            <i class="fas fa-bell text-primary mr-4"></i>
+                            <span class="font-medium text-gray-800">Notifications</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </button>
+
+                    <button class="w-full bg-white rounded-xl border border-gray-200 p-4 flex items-center justify-between">
+                        <div class="flex items-center">
+                            <i class="fas fa-cog text-primary mr-4"></i>
+                            <span class="font-medium text-gray-800">Paramètres</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </button>
+
+                    <button class="w-full bg-white rounded-xl border border-gray-200 p-4 flex items-center justify-between">
+                        <div class="flex items-center">
+                            <i class="fas fa-question-circle text-primary mr-4"></i>
+                            <span class="font-medium text-gray-800">Aide & Support</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </button>
+
+                    <button @click="screen = 'userType'" class="w-full bg-red-50 rounded-xl border border-red-200 p-4 flex items-center justify-center mt-6">
+                        <i class="fas fa-sign-out-alt text-red-600 mr-3"></i>
+                        <span class="font-medium text-red-600">Déconnexion</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 max-w-md mx-auto">
+                <div class="flex justify-around py-3">
+                    <button @click="screen = 'clientHome'" class="flex flex-col items-center text-gray-400">
+                        <i class="fas fa-home text-xl mb-1"></i>
+                        <span class="text-xs font-medium">Accueil</span>
+                    </button>
+                    <button @click="screen = 'orders'" class="flex flex-col items-center text-gray-400">
+                        <i class="fas fa-shopping-bag text-xl mb-1"></i>
+                        <span class="text-xs font-medium">Commandes</span>
+                    </button>
+                    <button class="flex flex-col items-center text-gray-400">
+                        <i class="fas fa-heart text-xl mb-1"></i>
+                        <span class="text-xs font-medium">Favoris</span>
+                    </button>
+                    <button @click="screen = 'clientProfile'" class="flex flex-col items-center text-primary">
+                        <i class="fas fa-user text-xl mb-1"></i>
+                        <span class="text-xs font-medium">Profil</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- INTERFACE STATION -->
+
+        <!-- Dashboard station -->
+        <div x-show="screen === 'stationDashboard'" class="slide-enter" style="height: auto;">
+            <div class="bg-secondary text-white px-6 py-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="text-2xl font-bold">Total Bastos</h2>
+                        <p class="text-sm opacity-90">Dashboard</p>
+                    </div>
+                    <button @click="screen = 'userType'" class="w-10 h-10 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="px-6 py-6">
+                <!-- Stats -->
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-4 text-white">
+                        <i class="fas fa-money-bill-wave text-2xl mb-2 opacity-80"></i>
+                        <p class="text-sm opacity-90">Revenus du jour</p>
+                        <p class="text-2xl font-bold">125 000 FCFA</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-4 text-white">
+                        <i class="fas fa-shopping-bag text-2xl mb-2 opacity-80"></i>
+                        <p class="text-sm opacity-90">Commandes</p>
+                        <p class="text-2xl font-bold">18</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-xl p-4 text-white">
+                        <i class="fas fa-star text-2xl mb-2 opacity-80"></i>
+                        <p class="text-sm opacity-90">Note moyenne</p>
+                        <p class="text-2xl font-bold">4.7</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl p-4 text-white">
+                        <i class="fas fa-fire text-2xl mb-2 opacity-80"></i>
+                        <p class="text-sm opacity-90">Produits actifs</p>
+                        <p class="text-2xl font-bold">8</p>
+                    </div>
+                </div>
+
+                <!-- Nouvelles commandes -->
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold text-gray-800">Nouvelles commandes</h3>
+                        <span class="w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center text-xs font-bold">3</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div @click="screen = 'stationOrderDetail'" class="bg-white rounded-xl border-2 border-secondary p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="font-semibold text-gray-800">#GD-2024-003</span>
+                                <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs font-medium">Nouvelle</span>
+                            </div>
+                            <div class="space-y-2 mb-3">
+                                <div class="flex items-center text-sm">
+                                    <i class="fas fa-user text-gray-400 mr-2 w-4"></i>
+                                    <span class="text-gray-600">Marie Ngo</span>
+                                </div>
+                                <div class="flex items-center text-sm">
+                                    <i class="fas fa-fire text-gray-400 mr-2 w-4"></i>
+                                    <span class="text-gray-600">Bouteille 12kg x1</span>
+                                </div>
+                                <div class="flex items-center text-sm">
+                                    <i class="fas fa-map-marker-alt text-gray-400 mr-2 w-4"></i>
+                                    <span class="text-gray-600">Bastos, Yaoundé</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-primary">6 500 FCFA</span>
+                                <span class="text-xs text-gray-500">Il y a 2 min</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl border border-gray-200 p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="font-semibold text-gray-800">#GD-2024-004</span>
+                                <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs font-medium">Nouvelle</span>
+                            </div>
+                            <div class="space-y-2 mb-3">
+                                <div class="flex items-center text-sm">
+                                    <i class="fas fa-user text-gray-400 mr-2 w-4"></i>
+                                    <span class="text-gray-600">Paul Essomba</span>
+                                </div>
+                                <div class="flex items-center text-sm">
+                                    <i class="fas fa-fire text-gray-400 mr-2 w-4"></i>
+                                    <span class="text-gray-600">Bouteille 6kg x2</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-primary">7 000 FCFA</span>
+                                <span class="text-xs text-gray-500">Il y a 5 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Commandes en cours -->
+                <div class="mb-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Commandes en cours</h3>
+                    <div class="space-y-3">
+                        <div class="bg-white rounded-xl border border-gray-200 p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="font-semibold text-gray-800">#GD-2024-001</span>
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">En livraison</span>
+                            </div>
+                            <div class="flex items-center mb-3">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Livreur" class="w-10 h-10 rounded-full object-cover">
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium text-gray-800">Jean-Paul Mbarga</p>
+                                    <p class="text-xs text-gray-600">Livreur assigné</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-primary">6 500 FCFA</span>
+                                <span class="text-xs text-gray-500">Livraison: 15 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="grid grid-cols-2 gap-4 pb-6">
+                    <button @click="screen = 'stationCatalog'" class="bg-white rounded-xl border border-gray-200 p-4 text-center">
+                        <i class="fas fa-fire text-secondary text-2xl mb-2"></i>
+                        <p class="font-medium text-gray-800">Catalogue</p>
+                    </button>
+                    <button class="bg-white rounded-xl border border-gray-200 p-4 text-center">
+                        <i class="fas fa-motorcycle text-secondary text-2xl mb-2"></i>
+                        <p class="font-medium text-gray-800">Livreurs</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Détail commande station -->
+        <div x-show="screen === 'stationOrderDetail'" class="slide-enter" style="height: auto;">
+            <div class="bg-secondary text-white px-6 py-4 flex items-center">
+                <button @click="screen = 'stationDashboard'" class="mr-4">
+                    <i class="fas fa-arrow-left text-xl"></i>
+                </button>
+                <h2 class="text-xl font-bold">Détails commande</h2>
+            </div>
+
+            <div class="px-6 py-6">
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 mb-6">
+                    <div class="flex items-center">
+                        <i class="fas fa-exclamation-circle text-yellow-500 mr-3"></i>
+                        <p class="text-sm font-medium text-yellow-800">Nouvelle commande en attente de confirmation</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl border border-gray-200 p-4 mb-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-lg font-bold text-gray-800">#GD-2024-003</span>
+                        <span class="text-sm text-gray-600">Il y a 2 min</span>
+                    </div>
+
+                    <div class="space-y-3 mb-4">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">Client</p>
+                            <div class="flex items-center">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" alt="Client" class="w-10 h-10 rounded-full object-cover">
+                                <div class="ml-3">
+                                    <p class="font-medium text-gray-800">Marie Ngo</p>
+                                    <p class="text-sm text-gray-600">+237 6 XX XX XX XX</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">Adresse de livraison</p>
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-primary mt-1 mr-3"></i>
+                                <p class="text-gray-800">Bastos, Rue 1.234, Yaoundé</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p class="text-sm text-gray-600 mb-2">Produits</p>
+                            <div class="bg-gray-50 rounded-lg p-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-800">Bouteille 12kg</span>
+                                    <span class="font-medium">x1</span>
+                                </div>
+                                <div class="flex items-center justify-between mt-2">
+                                    <span class="text-gray-600">Prix</span>
+                                    <span class="font-medium">6 000 FCFA</span>
+                                </div>
+                                <div class="flex items-center justify-between mt-1">
+                                    <span class="text-gray-600">Livraison</span>
+                                    <span class="font-medium">500 FCFA</span>
+                                </div>
+                                <div class="border-t border-gray-200 mt-2 pt-2">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-bold text-gray-800">Total</span>
+                                        <span class="font-bold text-primary text-lg">6 500 FCFA</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <button @click="screen = 'stationDashboard'; showToast = true; setTimeout(() => showToast = false, 2000)" class="w-full bg-green-500 text-white py-4 rounded-xl font-semibold">
+                        <i class="fas fa-check mr-2"></i>Accepter la commande
+                    </button>
+                    <button class="w-full bg-white border-2 border-red-500 text-red-500 py-4 rounded-xl font-semibold">
+                        <i class="fas fa-times mr-2"></i>Refuser
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Catalogue station -->
+        <div x-show="screen === 'stationCatalog'" class="slide-enter" style="height: auto;">
+            <div class="bg-secondary text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center">
+                    <button @click="screen = 'stationDashboard'" class="mr-4">
+                        <i class="fas fa-arrow-left text-xl"></i>
+                    </button>
+                    <h2 class="text-xl font-bold">Catalogue</h2>
+                </div>
+                <button class="w-10 h-10 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+
+            <div class="px-6 py-6">
+                <div class="space-y-4">
+                    <template x-for="product in products" :key="product.id">
+                        <div class="bg-white rounded-xl border border-gray-200 p-4">
+                            <div class="flex items-center">
+                                <img :src="product.image" :alt="product.name" class="w-20 h-20 object-cover rounded-lg">
+                                <div class="flex-1 ml-4">
+                                    <div class="flex items-start justify-between mb-2">
+                                        <div>
+                                            <h4 class="font-semibold text-gray-800" x-text="product.name"></h4>
+                                            <p class="text-sm text-gray-600 mt-1" x-text="product.description"></p>
+                                        </div>
+                                        <label class="relative inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" checked class="sr-only peer">
+                                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500"></div>
+                                        </label>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-lg font-bold text-primary" x-text="product.price + ' FCFA'"></span>
+                                        <button class="text-secondary">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+
+        <!-- INTERFACE LIVREUR -->
+
+        <!-- Écran principal livreur -->
+        <div x-show="screen === 'livreurHome'" class="slide-enter" style="height: auto;">
+            <div class="bg-green-500 text-white px-6 py-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="text-2xl font-bold">Jean-Paul Mbarga</h2>
+                        <p class="text-sm opacity-90">Livreur</p>
+                    </div>
+                    <button @click="screen = 'userType'" class="w-10 h-10 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between bg-white bg-opacity-20 rounded-xl p-4">
+                    <span class="font-medium">Statut</span>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" x-model="livreurAvailable" class="sr-only peer">
+                        <div class="w-14 h-7 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-white"></div>
+                        <span class="ml-3 font-semibold" x-text="livreurAvailable ? 'Disponible' : 'Indisponible'"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="px-6 py-6">
+                <!-- Stats du jour -->
+                <div class="grid grid-cols-3 gap-3 mb-6">
+                    <div class="bg-white rounded-xl border border-gray-200 p-4 text-center">
+                        <i class="fas fa-motorcycle text-green-500 text-xl mb-2"></i>
+                        <p class="text-2xl font-bold text-gray-800">12</p>
+                        <p class="text-xs text-gray-600">Courses</p>
+                    </div>
+                    <div class="bg-white rounded-xl border border-gray-200 p-4 text-center">
+                        <i class="fas fa-money-bill-wave text-green-500 text-xl mb-2"></i>
+                        <p class="text-2xl font-bold text-gray-800">18k</p>
+                        <p class="text-xs text-gray-600">FCFA</p>
+                    </div>
+                    <div class="bg-white rounded-xl border border-gray-200 p-4 text-center">
+                        <i class="fas fa-star text-yellow-400 text-xl mb-2"></i>
+                        <p class="text-2xl font-bold text-gray-800">4.8</p>
+                        <p class="text-xs text-gray-600">Note</p>
+                    </div>
+                </div>
+
+                <!-- Nouvelles courses -->
+                <div class="mb-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Nouvelles courses disponibles</h3>
+                    <div class="space-y-3">
+                        <div @click="screen = 'livreurCourseDetail'" class="bg-white rounded-xl border-2 border-green-500 p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="font-semibold text-gray-800">#GD-2024-005</span>
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Nouvelle</span>
+                            </div>
+                            <div class="space-y-2 mb-3">
+                                <div class="flex items-center text-sm">
+                                    <i class="fas fa-store text-gray-400 mr-2 w-4"></i>
+                                    <span class="text-gray-600">Total Bastos</span>
+                                </div>
+                                <div class="flex items-center text-sm">
+                                    <i class="fas fa-map-marker-alt text-gray-400 mr-2 w-4"></i>
+                                    <span class="text-gray-600">Nlongkak, 2.5 km</span>
+                                </div>
+                                <div class="flex items-center text-sm">
+                                    <i class="fas fa-fire text-gray-400 mr-2 w-4"></i>
+                                    <span class="text-gray-600">Bouteille 12kg</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-green-600">1 500 FCFA</span>
+                                <span class="text-xs text-gray-500">Il y a 1 min</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl border border-gray-200 p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="font-semibold text-gray-800">#GD-2024-006</span>
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Nouvelle</span>
+                            </div>
+                            <div class="space-y-2 mb-3">
+                                <div class="flex items-center text-sm">
+                                    <i class="fas fa-store text-gray-400 mr-2 w-4"></i>
+                                    <span class="text-gray-600">Oilibya Nlongkak</span>
+                                </div>
+                                <div class="flex items-center text-sm">
+                                    <i class="fas fa-map-marker-alt text-gray-400 mr-2 w-4"></i>
+                                    <span class="text-gray-600">Mvan, 3.8 km</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-green-600">2 000 FCFA</span>
+                                <span class="text-xs text-gray-500">Il y a 3 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mes courses du jour -->
+                <div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Mes courses du jour</h3>
+                    <div class="space-y-3">
+                        <div class="bg-white rounded-xl border border-gray-200 p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="font-semibold text-gray-800">#GD-2024-001</span>
+                                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">Terminée</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-600">Total Bastos → Bastos</span>
+                                <span class="font-bold text-green-600">1 500 FCFA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button @click="screen = 'livreurHistory'" class="w-full bg-white border-2 border-green-500 text-green-600 py-4 rounded-xl font-semibold mt-6">
+                    <i class="fas fa-history mr-2"></i>Voir l'historique complet
+                </button>
+            </div>
+        </div>
+
+        <!-- Détail course livreur -->
+        <div x-show="screen === 'livreurCourseDetail'" class="slide-enter" style="height: auto;">
+            <div class="bg-green-500 text-white px-6 py-4 flex items-center">
+                <button @click="screen = 'livreurHome'" class="mr-4">
+                    <i class="fas fa-arrow-left text-xl"></i>
+                </button>
+                <h2 class="text-xl font-bold">Détails de la course</h2>
+            </div>
+
+            <div class="px-6 py-6">
+                <div class="bg-green-50 border-l-4 border-green-500 p-4 mb-6">
+                    <div class="flex items-center">
+                        <i class="fas fa-info-circle text-green-500 mr-3"></i>
+                        <p class="text-sm font-medium text-green-800">Nouvelle course disponible</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl border border-gray-200 p-4 mb-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-lg font-bold text-gray-800">#GD-2024-005</span>
+                        <span class="text-2xl font-bold text-green-600">1 500 FCFA</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-2">Récupération</p>
+                            <div class="bg-blue-50 rounded-lg p-3">
+                                <div class="flex items-start">
+                                    <i class="fas fa-store text-primary mt-1 mr-3"></i>
+                                    <div>
+                                        <p class="font-medium text-gray-800">Total Bastos</p>
+                                        <p class="text-sm text-gray-600">Avenue Kennedy, Bastos</p>
+                                        <p class="text-sm text-primary font-medium mt-1">0.8 km • 3 min</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p class="text-sm text-gray-600 mb-2">Livraison</p>
+                            <div class="bg-orange-50 rounded-lg p-3">
+                                <div class="flex items-start">
+                                    <i class="fas fa-map-marker-alt text-secondary mt-1 mr-3"></i>
+                                    <div>
+                                        <p class="font-medium text-gray-800">Client: Sophie Atangana</p>
+                                        <p class="text-sm text-gray-600">Nlongkak, Rue 3.456</p>
+                                        <p class="text-sm text-secondary font-medium mt-1">2.5 km • 8 min</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p class="text-sm text-gray-600 mb-2">Produits</p>
+                            <div class="bg-gray-50 rounded-lg p-3">
+                                <div class="flex items-center">
+                                    <i class="fas fa-fire text-secondary mr-3"></i>
+                                    <span class="text-gray-800">Bouteille 12kg x1</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 rounded-lg p-3">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-gray-600">Distance totale</span>
+                                <span class="font-medium">3.3 km</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Temps estimé</span>
+                                <span class="font-medium">11 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <button @click="screen = 'livreurEnCourse'; showToast = true; setTimeout(() => showToast = false, 2000)" class="w-full bg-green-500 text-white py-4 rounded-xl font-semibold">
+                        <i class="fas fa-check mr-2"></i>Accepter la course
+                    </button>
+                    <button @click="screen = 'livreurHome'" class="w-full bg-white border-2 border-red-500 text-red-500 py-4 rounded-xl font-semibold">
+                        <i class="fas fa-times mr-2"></i>Refuser
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course en cours -->
+        <div x-show="screen === 'livreurEnCourse'" class="slide-enter" style="height: auto;">
+            <div class="bg-green-500 text-white px-6 py-4">
+                <h2 class="text-xl font-bold mb-2">Course en cours</h2>
+                <p class="text-sm opacity-90">#GD-2024-005</p>
+            </div>
+
+            <div class="px-6 py-6">
+                <!-- Carte GPS -->
+                <div class="w-full h-64 bg-gray-200 rounded-xl overflow-hidden mb-6 relative">
+                    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&h=400&fit=crop" alt="Navigation" class="w-full h-full object-cover">
+                    <div class="absolute top-4 left-4 right-4">
+                        <div class="bg-white rounded-lg shadow-lg p-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <i class="fas fa-navigation text-primary mr-3"></i>
+                                    <div>
+                                        <p class="text-sm text-gray-600">Direction</p>
+                                        <p class="font-semibold text-gray-800">Total Bastos</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm text-gray-600">Distance</p>
+                                    <p class="font-semibold text-primary">0.8 km</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Étapes -->
+                <div class="bg-white rounded-xl border border-gray-200 p-4 mb-6">
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white mr-4 flex-shrink-0 animate-pulse">
+                                <i class="fas fa-store text-sm"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-semibold text-gray-800">Récupération à la station</p>
+                                <p class="text-sm text-gray-600">Total Bastos</p>
+                                <p class="text-sm text-primary font-medium mt-1">Arrivée: 3 min</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start opacity-50">
+                            <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center text-white mr-4 flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-sm"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-medium text-gray-600">Livraison au client</p>
+                                <p class="text-sm text-gray-600">Nlongkak</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Infos client -->
+                <div class="bg-gray-50 rounded-xl p-4 mb-6">
+                    <h3 class="font-semibold text-gray-800 mb-3">Informations client</h3>
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" alt="Client" class="w-12 h-12 rounded-full object-cover">
+                            <div class="ml-3">
+                                <p class="font-medium text-gray-800">Sophie Atangana</p>
+                                <p class="text-sm text-gray-600">+237 6 XX XX XX XX</p>
+                            </div>
+                        </div>
+                        <button class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center">
+                            <i class="fas fa-phone"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-start">
+                        <i class="fas fa-map-marker-alt text-gray-400 mt-1 mr-3"></i>
+                        <p class="text-sm text-gray-600">Nlongkak, Rue 3.456, Yaoundé</p>
+                    </div>
+                </div>
+
+                <button class="w-full bg-green-500 text-white py-4 rounded-xl font-semibold">
+                    <i class="fas fa-check mr-2"></i>Confirmer la récupération
+                </button>
+            </div>
+        </div>
+
+        <!-- Historique livreur -->
+        <div x-show="screen === 'livreurHistory'" class="slide-enter" style="height: auto;">
+            <div class="bg-green-500 text-white px-6 py-4 flex items-center">
+                <button @click="screen = 'livreurHome'" class="mr-4">
+                    <i class="fas fa-arrow-left text-xl"></i>
+                </button>
+                <h2 class="text-xl font-bold">Historique & Revenus</h2>
+            </div>
+
+            <div class="px-6 py-6">
+                <!-- Revenus -->
+                <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-6 text-white mb-6">
+                    <p class="text-sm opacity-90 mb-2">Revenus du mois</p>
+                    <p class="text-4xl font-bold mb-4">245 000 FCFA</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <p class="text-sm opacity-90">Cette semaine</p>
+                            <p class="text-xl font-bold">58 000 FCFA</p>
+                        </div>
+                        <div>
+                            <p class="text-sm opacity-90">Aujourd'hui</p>
+                            <p class="text-xl font-bold">18 000 FCFA</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-3 mb-6">
+                    <div class="bg-white rounded-xl border border-gray-200 p-4 text-center">
+                        <i class="fas fa-motorcycle text-green-500 text-xl mb-2"></i>
+                        <p class="text-2xl font-bold text-gray-800">156</p>
+                        <p class="text-xs text-gray-600">Courses</p>
+                    </div>
+                    <div class="bg-white rounded-xl border border-gray-200 p-4 text-center">
+                        <i class="fas fa-star text-yellow-400 text-xl mb-2"></i>
+                        <p class="text-2xl font-bold text-gray-800">4.8</p>
+                        <p class="text-xs text-gray-600">Note</p>
+                    </div>
+                    <div class="bg-white rounded-xl border border-gray-200 p-4 text-center">
+                        <i class="fas fa-percentage text-green-500 text-xl mb-2"></i>
+                        <p class="text-2xl font-bold text-gray-800">98%</p>
+                        <p class="text-xs text-gray-600">Acceptation</p>
+                    </div>
+                </div>
+
+                <!-- Historique -->
+                <h3 class="text-lg font-bold text-gray-800 mb-4">Courses récentes</h3>
+                <div class="space-y-3">
+                    <div class="bg-white rounded-xl border border-gray-200 p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-semibold text-gray-800">#GD-2024-001</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Terminée</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm mb-2">
+                            <span class="text-gray-600">Total Bastos → Bastos</span>
+                            <span class="text-gray-600">2.3 km</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-500">Aujourd'hui, 14:45</span>
+                            <span class="font-bold text-green-600">1 500 FCFA</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-gray-200 p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-semibold text-gray-800">#GD-2024-002</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">Terminée</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm mb-2">
+                            <span class="text-gray-600">Oilibya → Mvan</span>
+                            <span class="text-gray-600">3.8 km</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-500">Aujourd'hui, 13:20</span>
+                            <span class="font-bold text-green-600">2 000 FCFA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast notification -->
+        <div x-show="showToast" x-transition class="fixed top-4 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 max-w-md">
+            <div class="flex items-center">
+                <i class="fas fa-check-circle mr-3"></i>
+                <span class="font-medium">Action effectuée avec succès!</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function gazDirectApp() {
+            return {
+                screen: 'userType',
+                userType: '',
+                onboardingSlide: 1,
+                selectedStation: null,
+                cart: [],
+                deliveryTime: 'now',
+                livreurAvailable: true,
+                showToast: false,
+                
+                stations: [
+                    {
+                        id: 1,
+                        name: 'Total Bastos',
+                        image: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400&h=300&fit=crop',
+                        rating: 4.7,
+                        distance: '0.8 km',
+                        deliveryTime: '15-20 min',
+                        open: true,
+                        address: 'Avenue Kennedy, Bastos, Yaoundé'
+                    },
+                    {
+                        id: 2,
+                        name: 'Oilibya Nlongkak',
+                        image: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400&h=300&fit=crop',
+                        rating: 4.5,
+                        distance: '1.2 km',
+                        deliveryTime: '20-25 min',
+                        open: true,
+                        address: 'Carrefour Nlongkak, Yaoundé'
+                    },
+                    {
+                        id: 3,
+                        name: 'Shell Mvan',
+                        image: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400&h=300&fit=crop',
+                        rating: 4.8,
+                        distance: '2.5 km',
+                        deliveryTime: '25-30 min',
+                        open: false,
+                        address: 'Quartier Mvan, Yaoundé'
+                    }
+                ],
+                
+                products: [
+                    {
+                        id: 1,
+                        name: 'Bouteille 12kg',
+                        description: 'Bouteille de gaz standard 12kg',
+                        price: 6000,
+                        image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=200&h=200&fit=crop'
+                    },
+                    {
+                        id: 2,
+                        name: 'Bouteille 6kg',
+                        description: 'Bouteille de gaz compact 6kg',
+                        price: 3500,
+                        image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=200&h=200&fit=crop'
+                    },
+                    {
+                        id: 3,
+                        name: 'Bouteille 3kg',
+                        description: 'Petite bouteille de gaz 3kg',
+                        price: 2000,
+                        image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=200&h=200&fit=crop'
+                    }
+                ],
+                
+                addToCart(product) {
+                    this.cart.push(product);
+                },
+                
+                get cartTotal() {
+                    return this.cart.reduce((sum, item) => sum + item.price, 0);
+                },
+                
+                startTracking() {
+                    // Simulation du suivi en temps réel
+                }
+            }
+        }
+    </script>
+</body>
+</html>

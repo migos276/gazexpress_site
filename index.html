@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GazExpress - Livraison de Gaz au Cameroun</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#0056b3',
+                            darkBlue: '#003d80',
+                            orange: '#ff6b00',
+                            lightOrange: '#fff0e6',
+                            gray: '#f3f4f6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #0056b3 0%, #003d80 100%);
+        }
+        .orange-gradient {
+            background: linear-gradient(135deg, #ff8c00 0%, #ff6b00 100%);
+        }
+        /* Hide scrollbar for horizontal scroll areas */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800" style="height: auto; min-height: 100%;">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white shadow-md w-full">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="switchTab('home')">
+                    <div class="w-10 h-10 bg-brand-orange rounded-full flex items-center justify-center text-white mr-2">
+                        <i class="fas fa-fire-alt text-xl"></i>
+                    </div>
+                    <span class="font-bold text-2xl text-brand-blue">Gaz<span class="text-brand-orange">Express</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <button onclick="switchTab('home')" class="nav-link text-gray-600 hover:text-brand-blue font-medium transition">Accueil</button>
+                    <button onclick="switchTab('stations')" class="nav-link text-gray-600 hover:text-brand-blue font-medium transition">Pour les Stations</button>
+                    <button onclick="switchTab('drivers')" class="nav-link text-gray-600 hover:text-brand-blue font-medium transition">Pour les Livreurs</button>
+                    <a href="#contact" class="text-gray-600 hover:text-brand-blue font-medium transition">Contact</a>
+                    <button class="bg-brand-orange hover:bg-orange-600 text-white px-6 py-2 rounded-full font-medium transition shadow-lg transform hover:-translate-y-0.5">
+                        Télécharger
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-brand-blue focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <button onclick="switchTab('home'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-50 rounded-md">Accueil</button>
+                <button onclick="switchTab('stations'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-50 rounded-md">Pour les Stations</button>
+                <button onclick="switchTab('drivers'); toggleMobileMenu()" class="block w-full text-left px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-50 rounded-md">Pour les Livreurs</button>
+                <a href="#contact" onclick="toggleMobileMenu()" class="block w-full text-left px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-50 rounded-md">Contact</a>
+                <button class="w-full mt-4 bg-brand-orange text-white px-3 py-3 rounded-md font-medium">Télécharger l'App</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main id="main-content" class="flex flex-col min-h-0">
+        
+        <!-- ==================== HOME VIEW ==================== -->
+        <div id="view-home" class="view-section block animate-fade-in">
+            <!-- Hero Section -->
+            <section class="relative bg-brand-lightOrange overflow-hidden">
+                <div class="container mx-auto px-4 py-16 sm:px-6 lg:px-8 lg:py-24 flex flex-col-reverse lg:flex-row items-center">
+                    <div class="w-full lg:w-1/2 lg:pr-12 mt-10 lg:mt-0" data-aos="fade-right">
+                        <div class="inline-block px-4 py-1 bg-orange-100 text-brand-orange rounded-full text-sm font-semibold mb-6">
+                            Disponible à Douala & Yaoundé 🇨🇲
+                        </div>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6">
+                            Votre gaz livré <br>
+                            <span class="text-brand-blue">en moins de 30 min</span>
+                        </h1>
+                        <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                            Fini les tracas ! Commandez votre bouteille de gaz depuis votre téléphone et faites-vous livrer à domicile. Rapide, fiable et au prix officiel.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button class="flex items-center justify-center bg-black text-white px-6 py-3 rounded-xl hover:bg-gray-800 transition shadow-lg">
+                                <i class="fab fa-apple text-2xl mr-3"></i>
+                                <div class="text-left">
+                                    <div class="text-xs">Télécharger sur</div>
+                                    <div class="text-sm font-bold">App Store</div>
+                                </div>
+                            </button>
+                            <button class="flex items-center justify-center bg-black text-white px-6 py-3 rounded-xl hover:bg-gray-800 transition shadow-lg">
+                                <i class="fab fa-google-play text-2xl mr-3"></i>
+                                <div class="text-left">
+                                    <div class="text-xs">DISPONIBLE SUR</div>
+                                    <div class="text-sm font-bold">Google Play</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-1/2 relative" data-aos="fade-left">
+                        <div class="relative z-10">
+                            <img src="https://img.freepik.com/photos-premium/homme-tient-bouteille-gaz-rose_9083-27035.jpg?semt=ais_hybrid&w=740&q=80" alt="Livraison de gaz" class="rounded-3xl shadow-2xl w-full object-cover h-96 lg:h-[500px]">
+                            <!-- Floating Card -->
+                            <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl hidden sm:flex items-center gap-4 animate-bounce" style="animation-duration: 3s;">
+                                <div class="bg-green-100 p-3 rounded-full text-green-600">
+                                    <i class="fas fa-check-circle text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Commande livrée</p>
+                                    <p class="font-bold text-gray-900">Il y a 2 min</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Decorative blobs -->
+                        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-72 h-72 bg-brand-orange opacity-10 rounded-full blur-3xl"></div>
+                        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-72 h-72 bg-brand-blue opacity-10 rounded-full blur-3xl"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How it works -->
+            <section class="py-20 bg-white">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4">Comment ça marche ?</h2>
+                        <p class="text-gray-600 max-w-2xl mx-auto">Commander votre gaz n'a jamais été aussi simple. 3 étapes suffisent.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                        <!-- Step 1 -->
+                        <div class="text-center group" data-aos="fade-up" data-aos-delay="100">
+                            <div class="w-20 h-20 mx-auto bg-blue-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-blue transition duration-300">
+                                <i class="fas fa-map-marker-alt text-3xl text-brand-blue group-hover:text-white transition duration-300"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">1. Localisez-vous</h3>
+                            <p class="text-gray-600">Ouvrez l'app et indiquez votre position exacte pour la livraison.</p>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="text-center group" data-aos="fade-up" data-aos-delay="200">
+                            <div class="w-20 h-20 mx-auto bg-orange-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-orange transition duration-300">
+                                <i class="fas fa-burn text-3xl text-brand-orange group-hover:text-white transition duration-300"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">2. Choisissez votre marque</h3>
+                            <p class="text-gray-600">Sélectionnez votre marque de gaz préférée (SCTM, Total, Tradex, etc.).</p>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="text-center group" data-aos="fade-up" data-aos-delay="300">
+                            <div class="w-20 h-20 mx-auto bg-green-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-green-500 transition duration-300">
+                                <i class="fas fa-truck text-3xl text-green-500 group-hover:text-white transition duration-300"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">3. Recevez votre gaz</h3>
+                            <p class="text-gray-600">Un livreur proche de vous apporte votre bouteille en quelques minutes.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Advantages -->
+            <section class="py-20 bg-gray-50">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                        <div data-aos="fade-right">
+                            <img src="https://img.freepik.com/photos-gratuite/plan-vertical-homme-peau-sombre-reflechie-contemplative-garde-main-sous-menton-regarde-pensivement-vers-haut_273609-23820.jpg?semt=ais_hybrid&w=740&q=80" alt="Femme utilisant son téléphone" class="rounded-2xl shadow-xl w-full">
+                        </div>
+                        <div data-aos="fade-left">
+                            <h2 class="text-3xl font-bold text-gray-900 mb-8">Pourquoi choisir GazExpress ?</h2>
+                            
+                            <div class="space-y-8">
+                                <div class="flex">
+                                    <div class="flex-shrink-0">
+                                        <div class="flex items-center justify-center h-12 w-12 rounded-md bg-brand-blue text-white">
+                                            <i class="fas fa-bolt text-xl"></i>
+                                        </div>
+                                    </div>
+                                    <div class="ml-4">
+                                        <h3 class="text-lg font-medium text-gray-900">Livraison Ultra Rapide</h3>
+                                        <p class="mt-2 text-gray-600">Notre algorithme trouve le livreur le plus proche pour vous servir en un temps record.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex">
+                                    <div class="flex-shrink-0">
+                                        <div class="flex items-center justify-center h-12 w-12 rounded-md bg-brand-orange text-white">
+                                            <i class="fas fa-tag text-xl"></i>
+                                        </div>
+                                    </div>
+                                    <div class="ml-4">
+                                        <h3 class="text-lg font-medium text-gray-900">Prix Officiels</h3>
+                                        <p class="mt-2 text-gray-600">Pas de surfacturation. Vous payez le prix homologué du gaz + des frais de livraison transparents.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex">
+                                    <div class="flex-shrink-0">
+                                        <div class="flex items-center justify-center h-12 w-12 rounded-md bg-green-500 text-white">
+                                            <i class="fas fa-shield-alt text-xl"></i>
+                                        </div>
+                                    </div>
+                                    <div class="ml-4">
+                                        <h3 class="text-lg font-medium text-gray-900">Paiement Sécurisé</h3>
+                                        <p class="mt-2 text-gray-600">Payez par Mobile Money (Orange/MTN) ou en espèces à la livraison en toute sécurité.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Partners -->
+            <section class="py-16 bg-white border-b border-gray-100">
+                <div class="container mx-auto px-4 text-center">
+                    <p class="text-gray-500 font-medium mb-8 uppercase tracking-widest text-sm">Nos partenaires de confiance</p>
+                    <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-70 grayscale hover:grayscale-0 transition duration-500">
+                        <!-- Placeholder Logos using text for demo -->
+                        <div class="text-2xl font-bold text-gray-400 hover:text-red-600">TOTAL</div>
+                        <div class="text-2xl font-bold text-gray-400 hover:text-blue-600">TRADEX</div>
+                        <div class="text-2xl font-bold text-gray-400 hover:text-orange-500">SCTM</div>
+                        <div class="text-2xl font-bold text-gray-400 hover:text-green-600">CAMGAZ</div>
+                        <div class="text-2xl font-bold text-gray-400 hover:text-yellow-500">AFRIGAZ</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="py-20 bg-brand-blue text-white relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <h2 class="text-3xl font-bold text-center mb-16">Ce que disent nos clients</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Review 1 -->
+                        <div class="bg-white text-gray-800 p-8 rounded-2xl shadow-lg transform hover:-translate-y-2 transition duration-300">
+                            <div class="flex text-yellow-400 mb-4">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="mb-6 italic">"Incroyable ! J'étais en pleine cuisine quand ma bouteille a fini. En 20 minutes, j'avais une nouvelle bouteille. Service impeccable."</p>
+                            <div class="flex items-center">
+                                <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="User" class="w-12 h-12 rounded-full object-cover mr-4">
+                                <div>
+                                    <h4 class="font-bold">Sarah M.</h4>
+                                    <p class="text-sm text-gray-500">Douala, Bonapriso</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Review 2 -->
+                        <div class="bg-white text-gray-800 p-8 rounded-2xl shadow-lg transform hover:-translate-y-2 transition duration-300">
+                            <div class="flex text-yellow-400 mb-4">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <p class="mb-6 italic">"L'application est très facile à utiliser. Les livreurs sont polis et montent la bouteille jusqu'au 3ème étage. Je recommande."</p>
+                            <div class="flex items-center">
+                                <img src="https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="User" class="w-12 h-12 rounded-full object-cover mr-4">
+                                <div>
+                                    <h4 class="font-bold">Jean-Paul K.</h4>
+                                    <p class="text-sm text-gray-500">Yaoundé, Bastos</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Review 3 -->
+                        <div class="bg-white text-gray-800 p-8 rounded-2xl shadow-lg transform hover:-translate-y-2 transition duration-300">
+                            <div class="flex text-yellow-400 mb-4">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p class="mb-6 italic">"Plus besoin de chercher un taxi pour transporter ma bouteille. GazExpress me sauve la vie et le dos !"</p>
+                            <div class="flex items-center">
+                                <img src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="User" class="w-12 h-12 rounded-full object-cover mr-4">
+                                <div>
+                                    <h4 class="font-bold">Aline T.</h4>
+                                    <p class="text-sm text-gray-500">Douala, Akwa</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- App Download CTA -->
+            <section class="py-20 bg-white overflow-hidden">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-brand-darkBlue rounded-3xl p-8 md:p-16 flex flex-col md:flex-row items-center relative overflow-hidden">
+                        <!-- Background Pattern -->
+                        <div class="absolute top-0 right-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+                        
+                        <div class="w-full md:w-1/2 relative z-10 mb-10 md:mb-0 text-center md:text-left">
+                            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Prêt à simplifier votre vie ?</h2>
+                            <p class="text-blue-100 text-lg mb-8">Téléchargez GazExpress maintenant et profitez de votre première livraison offerte avec le code <span class="font-bold text-brand-orange">BIENVENUE</span>.</p>
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                                <button class="flex items-center justify-center bg-white text-gray-900 px-6 py-3 rounded-xl hover:bg-gray-100 transition shadow-lg">
+                                    <i class="fab fa-apple text-2xl mr-3"></i>
+                                    <div class="text-left">
+                                        <div class="text-xs">Télécharger sur</div>
+                                        <div class="text-sm font-bold">App Store</div>
+                                    </div>
+                                </button>
+                                <button class="flex items-center justify-center bg-brand-orange text-white px-6 py-3 rounded-xl hover:bg-orange-600 transition shadow-lg">
+                                    <i class="fab fa-google-play text-2xl mr-3"></i>
+                                    <div class="text-left">
+                                        <div class="text-xs">DISPONIBLE SUR</div>
+                                        <div class="text-sm font-bold">Google Play</div>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-1/2 flex justify-center relative z-10">
+                            <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="App Mockup" class="w-64 md:w-80 transform rotate-6 hover:rotate-0 transition duration-500 rounded-3xl shadow-2xl border-4 border-gray-800">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== STATIONS VIEW ==================== -->
+        <div id="view-stations" class="view-section hidden animate-fade-in">
+            <!-- Station Hero -->
+            <section class="relative bg-gray-900 text-white py-20 lg:py-32 overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <img src="https://images.unsplash.com/photo-1527018601619-a508a2be00cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Station Service" class="w-full h-full object-cover opacity-30">
+                    <div class="absolute inset-0 bg-gradient-to-r from-gray-900 via-gray-900/80 to-transparent"></div>
+                </div>
+                <div class="container mx-auto px-4 relative z-10">
+                    <div class="max-w-3xl">
+                        <span class="text-brand-orange font-bold tracking-wider uppercase mb-4 block">Pour les Stations & Dépôts</span>
+                        <h1 class="text-4xl md:text-6xl font-bold mb-6">Augmentez vos ventes de gaz sans effort</h1>
+                        <p class="text-xl text-gray-300 mb-8">Rejoignez le réseau GazExpress. Digitalisez votre point de vente, touchez plus de clients et simplifiez votre gestion de stock.</p>
+                        <a href="#station-form" class="inline-block bg-brand-orange hover:bg-orange-600 text-white font-bold py-4 px-8 rounded-lg transition shadow-lg">
+                            Devenir Partenaire
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Station Benefits -->
+            <section class="py-20 bg-white">
+                <div class="container mx-auto px-4">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl font-bold text-gray-900">Pourquoi rejoindre GazExpress ?</h2>
+                        <p class="text-gray-600 mt-4">Une solution clé en main pour moderniser votre distribution.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div class="p-6 bg-gray-50 rounded-xl border border-gray-100 hover:shadow-lg transition">
+                            <div class="w-14 h-14 bg-blue-100 text-brand-blue rounded-lg flex items-center justify-center text-2xl mb-4">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Plus de Ventes</h3>
+                            <p class="text-gray-600 text-sm">Accédez à une clientèle plus large qui commande en ligne. Ne dépendez plus uniquement du passage.</p>
+                        </div>
+                        <div class="p-6 bg-gray-50 rounded-xl border border-gray-100 hover:shadow-lg transition">
+                            <div class="w-14 h-14 bg-orange-100 text-brand-orange rounded-lg flex items-center justify-center text-2xl mb-4">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Dashboard Pro</h3>
+                            <p class="text-gray-600 text-sm">Gérez vos stocks, suivez vos ventes et vos revenus en temps réel depuis une interface simple.</p>
+                        </div>
+                        <div class="p-6 bg-gray-50 rounded-xl border border-gray-100 hover:shadow-lg transition">
+                            <div class="w-14 h-14 bg-green-100 text-green-600 rounded-lg flex items-center justify-center text-2xl mb-4">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">0 Investissement</h3>
+                            <p class="text-gray-600 text-sm">Aucun frais d'installation. Nous prenons une petite commission uniquement sur les ventes apportées.</p>
+                        </div>
+                        <div class="p-6 bg-gray-50 rounded-xl border border-gray-100 hover:shadow-lg transition">
+                            <div class="w-14 h-14 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center text-2xl mb-4">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Paiements Auto</h3>
+                            <p class="text-gray-600 text-sm">Recevez vos versements automatiquement chaque semaine par virement ou Mobile Money.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard Preview -->
+            <section class="py-20 bg-gray-50">
+                <div class="container mx-auto px-4 flex flex-col lg:flex-row items-center gap-12">
+                    <div class="lg:w-1/2">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-6">Un outil de gestion puissant</h2>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-brand-blue mt-1 mr-3"></i>
+                                <div>
+                                    <strong class="block text-gray-900">Gestion de stock en temps réel</strong>
+                                    <span class="text-gray-600 text-sm">Mettez à jour vos disponibilités en un clic.</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-brand-blue mt-1 mr-3"></i>
+                                <div>
+                                    <strong class="block text-gray-900">Historique des commandes</strong>
+                                    <span class="text-gray-600 text-sm">Retrouvez toutes les transactions passées et les factures.</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-brand-blue mt-1 mr-3"></i>
+                                <div>
+                                    <strong class="block text-gray-900">Assignation des livreurs</strong>
+                                    <span class="text-gray-600 text-sm">Voyez quel livreur vient récupérer la commande.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="lg:w-1/2">
+                        <div class="bg-white rounded-xl shadow-2xl p-4 border border-gray-200">
+                            <!-- Fake Dashboard UI -->
+                            <div class="flex justify-between items-center mb-6 border-b pb-4">
+                                <div class="font-bold text-gray-800">Tableau de bord Station</div>
+                                <div class="text-sm text-gray-500">Total Ventes: <span class="text-green-600 font-bold">450.000 FCFA</span></div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4 mb-6">
+                                <div class="bg-blue-50 p-3 rounded text-center">
+                                    <div class="text-xs text-gray-500">Commandes</div>
+                                    <div class="font-bold text-xl text-brand-blue">24</div>
+                                </div>
+                                <div class="bg-orange-50 p-3 rounded text-center">
+                                    <div class="text-xs text-gray-500">En attente</div>
+                                    <div class="font-bold text-xl text-brand-orange">3</div>
+                                </div>
+                                <div class="bg-green-50 p-3 rounded text-center">
+                                    <div class="text-xs text-gray-500">Livrées</div>
+                                    <div class="font-bold text-xl text-green-600">21</div>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center mr-3"><i class="fas fa-gas-pump text-xs"></i></div>
+                                        <div>
+                                            <div class="text-sm font-bold">Total 12kg</div>
+                                            <div class="text-xs text-gray-500">Il y a 5 min</div>
+                                        </div>
+                                    </div>
+                                    <span class="text-sm font-bold text-gray-800">6.500 FCFA</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center mr-3"><i class="fas fa-gas-pump text-xs"></i></div>
+                                        <div>
+                                            <div class="text-sm font-bold">SCTM 12kg</div>
+                                            <div class="text-xs text-gray-500">Il y a 12 min</div>
+                                        </div>
+                                    </div>
+                                    <span class="text-sm font-bold text-gray-800">6.500 FCFA</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Registration Form -->
+            <section id="station-form" class="py-20 bg-brand-blue">
+                <div class="container mx-auto px-4">
+                    <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden">
+                        <div class="p-8 md:p-12">
+                            <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">Inscrivez votre station</h2>
+                            <form class="space-y-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Nom de la station</label>
+                                        <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-blue focus:border-transparent" placeholder="Ex: Total Akwa Nord">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Ville</label>
+                                        <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-blue focus:border-transparent">
+                                            <option>Douala</option>
+                                            <option>Yaoundé</option>
+                                            <option>Bafoussam</option>
+                                            <option>Kribi</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Nom du gérant</label>
+                                    <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-blue focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Téléphone</label>
+                                    <input type="tel" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-blue focus:border-transparent" placeholder="+237 6...">
+                                </div>
+                                <button type="button" class="w-full bg-brand-orange hover:bg-orange-600 text-white font-bold py-3 rounded-lg transition shadow-md">
+                                    Envoyer la demande
+                                </button>
+                                <p class="text-xs text-center text-gray-500">Un agent commercial vous recontactera sous 24h.</p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== DRIVERS VIEW ==================== -->
+        <div id="view-drivers" class="view-section hidden animate-fade-in">
+            <!-- Driver Hero -->
+            <section class="relative bg-gray-900 text-white py-20 lg:py-32 overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Livreur Moto" class="w-full h-full object-cover opacity-40">
+                    <div class="absolute inset-0 bg-gradient-to-r from-brand-blue/90 to-transparent"></div>
+                </div>
+                <div class="container mx-auto px-4 relative z-10">
+                    <div class="max-w-2xl">
+                        <span class="text-brand-orange font-bold tracking-wider uppercase mb-4 block">Devenir Livreur</span>
+                        <h1 class="text-4xl md:text-6xl font-bold mb-6">Gagnez de l'argent en livrant du gaz</h1>
+                        <p class="text-xl text-gray-200 mb-8">Soyez votre propre patron. Livrez quand vous voulez avec votre moto ou tricycle et recevez vos gains chaque semaine.</p>
+                        <a href="#driver-form" class="inline-block bg-white text-brand-blue font-bold py-4 px-8 rounded-lg hover:bg-gray-100 transition shadow-lg">
+                            S'inscrire maintenant
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Driver Benefits -->
+            <section class="py-20 bg-white">
+                <div class="container mx-auto px-4">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
+                        <div class="p-6">
+                            <div class="w-20 h-20 mx-auto bg-blue-50 rounded-full flex items-center justify-center mb-6">
+                                <i class="fas fa-money-bill-wave text-3xl text-brand-blue"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">Revenus attractifs</h3>
+                            <p class="text-gray-600">Gagnez jusqu'à 150.000 FCFA par semaine en fonction de votre disponibilité.</p>
+                        </div>
+                        <div class="p-6">
+                            <div class="w-20 h-20 mx-auto bg-orange-50 rounded-full flex items-center justify-center mb-6">
+                                <i class="fas fa-clock text-3xl text-brand-orange"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">Liberté totale</h3>
+                            <p class="text-gray-600">Connectez-vous quand vous voulez. Pas de patron, pas d'horaires imposés.</p>
+                        </div>
+                        <div class="p-6">
+                            <div class="w-20 h-20 mx-auto bg-green-50 rounded-full flex items-center justify-center mb-6">
+                                <i class="fas fa-motorcycle text-3xl text-green-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">Courses courtes</h3>
+                            <p class="text-gray-600">Livraisons de proximité uniquement (rayon de 3-5km max). Économisez votre carburant.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Revenue Simulator -->
+            <section class="py-20 bg-brand-lightOrange">
+                <div class="container mx-auto px-4">
+                    <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden">
+                        <div class="p-8 md:p-12">
+                            <h2 class="text-3xl font-bold text-center mb-8 text-gray-900">Simulez vos revenus</h2>
+                            
+                            <div class="flex flex-col md:flex-row gap-12 items-center">
+                                <div class="w-full md:w-1/2 space-y-8">
+                                    <div>
+                                        <label class="block text-gray-700 font-medium mb-2">Nombre de livraisons par jour</label>
+                                        <input type="range" id="deliveries" min="1" max="30" value="10" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-brand-orange" oninput="calculateEarnings()">
+                                        <div class="text-right font-bold text-brand-orange mt-2"><span id="deliveries-val">10</span> livraisons</div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-700 font-medium mb-2">Jours travaillés par semaine</label>
+                                        <input type="range" id="days" min="1" max="7" value="5" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-brand-blue" oninput="calculateEarnings()">
+                                        <div class="text-right font-bold text-brand-blue mt-2"><span id="days-val">5</span> jours</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="w-full md:w-1/2 bg-gray-900 text-white p-8 rounded-2xl text-center">
+                                    <p class="text-gray-400 text-sm uppercase tracking-wide mb-2">Revenu estimé par mois</p>
+                                    <div class="text-4xl md:text-5xl font-bold text-brand-orange mb-2"><span id="total-earnings">200.000</span> <span class="text-2xl">FCFA</span></div>
+                                    <p class="text-xs text-gray-500">*Estimation basée sur la moyenne des pourboires et bonus inclus.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Requirements & Process -->
+            <section class="py-20 bg-white">
+                <div class="container mx-auto px-4">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                        <div>
+                            <h2 class="text-3xl font-bold mb-8">Ce qu'il vous faut</h2>
+                            <ul class="space-y-4">
+                                <li class="flex items-center p-4 bg-gray-50 rounded-lg">
+                                    <i class="fas fa-check text-green-500 mr-4 text-xl"></i>
+                                    <span class="font-medium">Une moto ou un tricycle en bon état</span>
+                                </li>
+                                <li class="flex items-center p-4 bg-gray-50 rounded-lg">
+                                    <i class="fas fa-check text-green-500 mr-4 text-xl"></i>
+                                    <span class="font-medium">Un smartphone Android (pour l'app)</span>
+                                </li>
+                                <li class="flex items-center p-4 bg-gray-50 rounded-lg">
+                                    <i class="fas fa-check text-green-500 mr-4 text-xl"></i>
+                                    <span class="font-medium">Permis de conduire valide</span>
+                                </li>
+                                <li class="flex items-center p-4 bg-gray-50 rounded-lg">
+                                    <i class="fas fa-check text-green-500 mr-4 text-xl"></i>
+                                    <span class="font-medium">CNI (Carte Nationale d'Identité)</span>
+                                </li>
+                                <li class="flex items-center p-4 bg-gray-50 rounded-lg">
+                                    <i class="fas fa-check text-green-500 mr-4 text-xl"></i>
+                                    <span class="font-medium">Être âgé de 21 ans minimum</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h2 class="text-3xl font-bold mb-8">Comment commencer ?</h2>
+                            <div class="relative border-l-4 border-brand-orange ml-4 space-y-10 pl-8 py-2">
+                                <div class="relative">
+                                    <span class="absolute -left-12 top-0 w-8 h-8 bg-brand-orange text-white rounded-full flex items-center justify-center font-bold">1</span>
+                                    <h3 class="text-xl font-bold">Inscrivez-vous en ligne</h3>
+                                    <p class="text-gray-600">Remplissez le formulaire ci-dessous en 2 minutes.</p>
+                                </div>
+                                <div class="relative">
+                                    <span class="absolute -left-12 top-0 w-8 h-8 bg-brand-orange text-white rounded-full flex items-center justify-center font-bold">2</span>
+                                    <h3 class="text-xl font-bold">Validation des documents</h3>
+                                    <p class="text-gray-600">Passez à notre bureau pour une vérification rapide de votre véhicule.</p>
+                                </div>
+                                <div class="relative">
+                                    <span class="absolute -left-12 top-0 w-8 h-8 bg-brand-orange text-white rounded-full flex items-center justify-center font-bold">3</span>
+                                    <h3 class="text-xl font-bold">Formation & Activation</h3>
+                                    <p class="text-gray-600">Une courte formation sur l'app et la sécurité, et votre compte est activé !</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Driver Form -->
+            <section id="driver-form" class="py-20 bg-gray-900 text-white">
+                <div class="container mx-auto px-4 text-center">
+                    <h2 class="text-3xl font-bold mb-8">Rejoignez l'équipe GazExpress</h2>
+                    <div class="max-w-xl mx-auto">
+                        <form class="space-y-4 text-left">
+                            <input type="text" placeholder="Nom complet" class="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-brand-orange">
+                            <input type="tel" placeholder="Numéro de téléphone" class="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-brand-orange">
+                            <select class="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-brand-orange">
+                                <option>Type de véhicule</option>
+                                <option>Moto</option>
+                                <option>Tricycle</option>
+                                <option>Camionnette</option>
+                            </select>
+                            <select class="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-brand-orange">
+                                <option>Ville</option>
+                                <option>Douala</option>
+                                <option>Yaoundé</option>
+                            </select>
+                            <button type="button" class="w-full bg-brand-orange hover:bg-orange-600 text-white font-bold py-4 rounded-lg transition shadow-lg mt-4">
+                                Envoyer ma candidature
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-8 h-8 bg-brand-orange rounded-full flex items-center justify-center text-white mr-2">
+                            <i class="fas fa-fire-alt"></i>
+                        </div>
+                        <span class="font-bold text-xl">Gaz<span class="text-brand-orange">Express</span></span>
+                    </div>
+                    <p class="text-gray-400 mb-6">La première plateforme de livraison de gaz à la demande au Cameroun. Simple, rapide et sécurisé.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand-blue transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand-orange transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-400 transition"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Liens Rapides</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><button onclick="switchTab('home')" class="hover:text-white transition">Accueil</button></li>
+                        <li><button onclick="switchTab('stations')" class="hover:text-white transition">Devenir Partenaire</button></li>
+                        <li><button onclick="switchTab('drivers')" class="hover:text-white transition">Devenir Livreur</button></li>
+                        <li><a href="#" class="hover:text-white transition">À propos de nous</a></li>
+                        <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Légal</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Conditions d'utilisation</a></li>
+                        <li><a href="#" class="hover:text-white transition">Politique de confidentialité</a></li>
+                        <li><a href="#" class="hover:text-white transition">Mentions légales</a></li>
+                        <li><a href="#" class="hover:text-white transition">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Contact</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-brand-orange"></i>
+                            <span>Akwa, Douala, Cameroun<br>BP 1234</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3 text-brand-orange"></i>
+                            <span>+237 699 00 00 00</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-brand-orange"></i>
+                            <span>contact@gazexpress.cm</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2023 GazExpress Cameroun. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize AOS animation library
+        AOS.init({
+            duration: 800,
+            once: true,
+        });
+
+        // Tab Switching Logic
+        function switchTab(tabName) {
+            // Hide all sections
+            document.querySelectorAll('.view-section').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+            
+            // Show selected section
+            const selected = document.getElementById('view-' + tabName);
+            if(selected) {
+                selected.classList.remove('hidden');
+                selected.classList.add('block');
+                // Re-trigger AOS if needed or scroll to top
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            }
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+        
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+        // Revenue Calculator Logic
+        function calculateEarnings() {
+            const deliveries = parseInt(document.getElementById('deliveries').value);
+            const days = parseInt(document.getElementById('days').value);
+            
+            document.getElementById('deliveries-val').innerText = deliveries;
+            document.getElementById('days-val').innerText = days;
+            
+            // Formula: (Deliveries * Avg Commission 1000 FCFA) * Days * 4 Weeks
+            const avgCommission = 1000; 
+            const weekly = deliveries * avgCommission * days;
+            const monthly = weekly * 4;
+            
+            // Format with dots for thousands
+            document.getElementById('total-earnings').innerText = monthly.toLocaleString('fr-FR');
+        }
+        
+        // Initial calculation
+        calculateEarnings();
+    </script>
+</body>
+</html>
